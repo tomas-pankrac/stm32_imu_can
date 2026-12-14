@@ -128,21 +128,25 @@ typedef struct __attribute__((packed)) {
 
     float_t orientation[3];
     double_t omega[3];
-    double_t acceleration[3];
+    float_t acceleration[3];
 
     float_t leg_angles[12];
 
     float_t endpoints[12];
     float_t endpoints_velocity[12];
 
-    uint32_t can_data_low[12];
-    uint32_t can_data_high[12];
+    float32_t setpoint_torques[12];
+    float32_t measured_torques[12];
 
     int16_t magnetometer_data[3];
 
     float32_t deltaTime;
 
     uint32_t error_codes[12];
+
+//    int16_t gyroscope_data[3];
+    uint8_t ahrs_flags[4];
+    uint8_t estop;
 
 } TX_Data_t;
 
@@ -161,7 +165,7 @@ void initialize_imu_mag(void *handle, uint8_t *TX_Buffer, uint8_t *RX_Buffer);
 void timer_wait(void);
 void timer_wait2(uint16_t clks);
 void initialize_ahrs(FusionBias* bias, FusionAhrs* ahrs);
-void update_ahrs(FusionBias* bias, FusionAhrs* ahrs, int16_t accelerometer_data[], int16_t gyroscope_data[], int16_t magnetometer_data[], float_t euler_orientation[], float_t deltaTime);
+void update_ahrs(FusionBias* bias, FusionAhrs* ahrs, int16_t accelerometer_data[], int16_t gyroscope_data[], int16_t magnetometer_data[], float_t euler_orientation[], float_t linear_acceleration[], float_t deltaTime);
 void send_telemetry(void *handle, TX_Data_t* data, uint32_t data_size, uint8_t* TX_Buffer_1, uint8_t* RX_Buffer_1);
 //void receive_input_can_command(void *handle, uint8_t* TX_Buffer_1, uint8_t* RX_Buffer_1, CAN_Packet* can_packet);
 void parse_input_can_command(uint8_t RX_Buffer_1[]);
